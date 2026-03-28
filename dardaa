@@ -1,0 +1,29 @@
+<?php
+// Only run this code if the form has been submitted
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    // Safe way to get POST values
+    $fullname = isset($_POST['fullname']) ? $_POST['fullname'] : '';
+    $email    = isset($_POST['email']) ? $_POST['email'] : '';
+    $username = isset($_POST['username']) ? $_POST['username'] : '';
+    $password = isset($_POST['password']) ? $_POST['password'] : '';
+    $confirm  = isset($_POST['confirm_password']) ? $_POST['confirm_password'] : '';
+
+    // Basic validation
+    if ($password !== $confirm) {
+        die("Passwords do not match!");
+    }
+
+    // Hash password
+    $hashed_password = hash('sha256', $password);
+
+    // Example: insert into users table
+    // Replace $conn with your database connection
+    $sql = "INSERT INTO users (fullname, email, username, password) 
+            VALUES ('$fullname', '$email', '$username', '$hashed_password')";
+
+    // Run query here...
+    // mysqli_query($conn, $sql) or die(mysqli_error($conn));
+    echo "Account created successfully!";
+}
+?>
